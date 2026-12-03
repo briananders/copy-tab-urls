@@ -53,7 +53,7 @@ Every target ships the same code; only `manifest.json` differs. Firefox's minimu
 
 ## Quick start
 
-Requirements: [Node.js](https://nodejs.org/) 22.22.2 or newer (see `.nvmrc`) and npm.
+Requirements: [Node.js](https://nodejs.org/) 26.13.1 or newer (see `.nvmrc`) and npm.
 
 ```sh
 git clone https://github.com/briananders/copy-tab-urls.git
