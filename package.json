@@ -50,5 +50,8 @@
     "typescript": "~6.0.3",
     "vitest": "^5.1.2",
     "web-ext": "^10.8.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }
