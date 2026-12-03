@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+coverage/
+test-results/
+playwright-report/
+safari-xcode/
+package-lock.json
+src/icons/

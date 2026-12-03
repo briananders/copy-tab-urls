@@ -1,0 +1,117 @@
+/*
+ * Shared design tokens and base styles for the popup and options page.
+ * Geometric, high-contrast, Art Deco-inspired: ink and cream with a brass
+ * accent and double-rule dividers. Follows the system light/dark setting.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-background: #f7f3ea;
+  --color-surface: #fffdf8;
+  --color-text: #17191e;
+  --color-muted: #5e5848;
+  --color-accent: #8a6a12;
+  --color-accent-contrast: #fffdf8;
+  --color-rule: rgb(138 106 18 / 40%);
+  --color-success: #2e6b3a;
+  --color-warning: #8a5a00;
+  --color-error: #a12a1e;
+  --color-focus: #8a6a12;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --radius: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #111317;
+    --color-surface: #1a1d23;
+    --color-text: #ede6d6;
+    --color-muted: #a89f8c;
+    --color-accent: #d4af37;
+    --color-accent-contrast: #111317;
+    --color-rule: rgb(212 175 55 / 35%);
+    --color-success: #8fd19e;
+    --color-warning: #e8c26a;
+    --color-error: #f08a7e;
+    --color-focus: #d4af37;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 14px/1.45 var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label,
+.group__legend {
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.field__control {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.primary-button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

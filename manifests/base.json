@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Tab URLs",
+  "description": "Copy the URLs of your selected tabs as a plain list, Markdown, rich text links, spreadsheet rows, or JSON.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Copy selected tab URLs",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "permissions": ["tabs", "storage", "clipboardWrite"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Copy selected tab URLs"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy Tab URLs Settings</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="options">
+      <h1 class="options__title">Copy Tab URLs</h1>
+
+      <form id="settings-form" class="options__form">
+        <fieldset class="group">
+          <legend class="group__legend">Format</legend>
+          <div id="format-options" class="group__choices"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__legend">Tabs to copy</legend>
+          <div id="scope-options" class="group__choices"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__legend">Clean-up</legend>
+          <div class="group__choices">
+            <label class="choice">
+              <input type="checkbox" name="deduplicate" />
+              <span class="choice__text">
+                <span class="choice__label">Remove duplicate URLs</span>
+                <span class="choice__description"
+                  >Copy each address once, even if it is open in several tabs.</span
+                >
+              </span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="webPagesOnly" />
+              <span class="choice__text">
+                <span class="choice__label">Web pages only</span>
+                <span class="choice__description"
+                  >Skip browser pages, extension pages, local files, and other non-http(s)
+                  addresses.</span
+                >
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+
+      <section class="group shortcut">
+        <h2 class="group__legend">Keyboard shortcut</h2>
+        <p>
+          <kbd id="shortcut" class="shortcut__keys">…</kbd>
+          opens the popup, which copies your tabs immediately. Change it in your browser’s extension
+          shortcut settings.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

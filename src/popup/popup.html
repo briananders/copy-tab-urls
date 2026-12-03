@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy Tab URLs</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <h1 class="popup__title">Copy Tab URLs</h1>
+        <button id="open-options" class="link-button" type="button">Settings</button>
+      </header>
+
+      <section class="status" aria-label="Result">
+        <p
+          id="status"
+          class="status__headline"
+          role="status"
+          aria-live="polite"
+          data-tone="pending"
+        >
+          Copying…
+        </p>
+        <p id="status-detail" class="status__detail"></p>
+      </section>
+
+      <div class="popup__controls">
+        <label class="field">
+          <span class="field__label">Format</span>
+          <select id="format-select" class="field__control"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Tabs</span>
+          <select id="scope-select" class="field__control"></select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Copied text</span>
+        <textarea
+          id="preview"
+          class="field__control preview"
+          rows="8"
+          readonly
+          spellcheck="false"
+          wrap="off"
+        ></textarea>
+      </label>
+
+      <button id="copy-button" class="primary-button" type="button">Copy again</button>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

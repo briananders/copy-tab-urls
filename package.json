@@ -1,0 +1,54 @@
+{
+  "name": "copy-tab-urls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension that copies the URLs of your selected tabs to the clipboard in a share-ready format.",
+  "license": "MIT",
+  "author": "Brian Anders",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/briananders/copy-tab-urls.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.js --target all",
+    "build:chrome": "node scripts/build.js --target chrome",
+    "build:edge": "node scripts/build.js --target edge",
+    "build:firefox": "node scripts/build.js --target firefox",
+    "build:safari": "node scripts/build.js --target safari",
+    "dev": "node --watch-path=src --watch-path=manifests scripts/build.js --target all",
+    "start:chrome": "npm run build:chrome && web-ext run --target chromium --source-dir dist/chrome",
+    "start:firefox": "npm run build:firefox && web-ext run --target firefox-desktop --source-dir dist/firefox",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "npm run build:chrome && playwright test",
+    "lint": "eslint .",
+    "lint:firefox": "npm run build:firefox && web-ext lint --source-dir dist/firefox --warnings-as-errors",
+    "typecheck": "tsc --project tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "icons": "node scripts/render-icons.js",
+    "package": "npm run build && node scripts/package.js",
+    "safari:xcode": "npm run build:safari && node scripts/safari-xcode.js",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run lint:firefox && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.6.3",
+    "fflate": "^0.8.3",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.8.0"
+  }
+}
