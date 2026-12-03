@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Automatically bump the patch version on every commit so each commit carries
+# a unique version number. Skips the bump when `npm version` is already
+# driving the commit to avoid a double-increment.
+
+# npm version sets npm_lifecycle_event during its own commit.
+if [ -n "$npm_lifecycle_event" ]; then
+  exit 0
+fi
+
+npm version patch --no-git-tag-version > /dev/null 2>&1
+git add package.json

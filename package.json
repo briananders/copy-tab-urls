@@ -1,6 +1,6 @@
 {
   "name": "copy-tab-urls",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Browser extension that copies the URLs of your selected tabs to the clipboard in a share-ready format.",
   "license": "MIT",
@@ -31,6 +31,7 @@
     "typecheck": "tsc --project tsconfig.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "prepare": "git config core.hooksPath scripts/hooks",
     "icons": "node scripts/render-icons.js",
     "package": "npm run build",
     "safari:xcode": "npm run build:safari && node scripts/safari-xcode.js",
