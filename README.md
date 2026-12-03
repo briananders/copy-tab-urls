@@ -103,32 +103,32 @@ Then [load `dist/chrome` in Chrome](#chrome-edge-brave-opera-vivaldi).
 
 ## npm scripts
 
-| Script                  | What it does                                                                            |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `npm run build`         | Builds every target into `dist/<browser>/`.                                             |
-| `npm run build:chrome`  | Builds one target. Also `build:edge`, `build:firefox`, `build:safari`.                  |
-| `npm run dev`           | Rebuilds every target whenever `src/` or `manifests/` changes.                          |
-| `npm run start:chrome`  | Builds, then launches Chrome with the extension loaded (via `web-ext`).                 |
-| `npm run start:firefox` | Builds, then launches Firefox with the extension loaded and live reload.                |
-| `npm test`              | Runs unit, DOM, and build tests once.                                                   |
-| `npm run test:watch`    | Re-runs tests on save.                                                                  |
-| `npm run test:coverage` | Runs tests and fails below 100% line, branch, function, or statement coverage.          |
-| `npm run test:e2e`      | Builds Chrome, then runs the Playwright suite against the real extension.               |
-| `npm run lint`          | ESLint, including the rule that every named function has a JSDoc comment.               |
-| `npm run lint:firefox`  | Builds Firefox, then runs Mozilla's add-on linter with warnings treated as errors.      |
-| `npm run typecheck`     | Type-checks `src/` and `scripts/` from their JSDoc annotations with TypeScript.         |
-| `npm run format`        | Formats everything with Prettier. `format:check` only reports.                          |
-| `npm run check`         | Everything CI runs: lint, format check, type-check, coverage, Firefox lint, e2e.        |
-| `npm run package`       | Builds, then zips Chrome, Edge, and Firefox into `artifacts/` for store upload.         |
-| `npm run safari:xcode`  | macOS only: builds Safari, then generates the Xcode wrapper project in `safari-xcode/`. |
-| `npm run icons`         | Re-renders `src/icons/*.png` from `assets/icon.svg`.                                    |
+| Script                  | What it does                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run build`         | Builds every target into `dist/<browser>/` and zips Chrome, Edge, and Firefox into `artifacts/`. |
+| `npm run build:chrome`  | Builds one target. Also `build:edge`, `build:firefox`, `build:safari`.                           |
+| `npm run dev`           | Rebuilds every target whenever `src/` or `manifests/` changes.                                   |
+| `npm run start:chrome`  | Builds, then launches Chrome with the extension loaded (via `web-ext`).                          |
+| `npm run start:firefox` | Builds, then launches Firefox with the extension loaded and live reload.                         |
+| `npm test`              | Runs unit, DOM, and build tests once.                                                            |
+| `npm run test:watch`    | Re-runs tests on save.                                                                           |
+| `npm run test:coverage` | Runs tests and fails below 100% line, branch, function, or statement coverage.                   |
+| `npm run test:e2e`      | Builds Chrome, then runs the Playwright suite against the real extension.                        |
+| `npm run lint`          | ESLint, including the rule that every named function has a JSDoc comment.                        |
+| `npm run lint:firefox`  | Builds Firefox, then runs Mozilla's add-on linter with warnings treated as errors.               |
+| `npm run typecheck`     | Type-checks `src/` and `scripts/` from their JSDoc annotations with TypeScript.                  |
+| `npm run format`        | Formats everything with Prettier. `format:check` only reports.                                   |
+| `npm run check`         | Everything CI runs: lint, format check, type-check, coverage, Firefox lint, e2e.                 |
+| `npm run package`       | Alias for `npm run build`.                                                                       |
+| `npm run safari:xcode`  | macOS only: builds Safari, then generates the Xcode wrapper project in `safari-xcode/`.          |
+| `npm run icons`         | Re-renders `src/icons/*.png` from `assets/icon.svg`.                                             |
 
 ## Building
 
 ```sh
-npm run build                                  # all targets
-node scripts/build.js --target firefox         # one target
-node scripts/build.js --target chrome,firefox  # several
+npm run build                                  # all targets + artifacts/*.zip for store uploads
+node scripts/build.js --target firefox         # one target, no zip
+node scripts/build.js --target chrome,firefox  # several, no zips
 ```
 
 Each build:
