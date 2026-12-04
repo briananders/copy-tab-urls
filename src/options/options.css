@@ -1,52 +1,42 @@
 .options {
-  max-width: 560px;
-  padding: var(--space-5);
+  max-width: var(--max-6-columns);
+  padding: var(--space-6);
 }
 
 .options__title {
-  margin: 0 0 var(--space-5);
-  padding-bottom: var(--space-2);
-  border-bottom: 3px double var(--color-rule);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  margin: 0 0 var(--space-6);
+  padding-bottom: var(--space-3);
+  font-size: var(--fs-xl);
 }
 
 .options__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
-.group {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
+/* Lift the legend out of the fieldset border so the card edge stays unbroken. */
 .group__legend {
-  display: block;
-  margin: 0 0 var(--space-2);
-  padding: 0;
+  float: left;
+  width: 100%;
 }
 
 .group__choices {
   display: flex;
+  clear: both;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .choice {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--space-3);
   cursor: pointer;
 }
 
 .choice input {
-  margin: 3px 0 0;
-  accent-color: var(--color-accent);
+  margin-top: 2px;
 }
 
 .choice__text {
@@ -54,35 +44,27 @@
   flex-direction: column;
 }
 
+/* @mixin label */
 .choice__label {
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
 }
 
+/* @mixin type--body-small */
 .choice__description {
-  color: var(--color-muted);
-  font-size: 12px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
 }
 
 .save-status {
-  min-height: 1.45em;
+  min-height: 1.55em;
   margin: var(--space-3) 0;
   color: var(--color-success);
-  font-size: 12px;
-}
-
-.shortcut {
-  padding-top: var(--space-4);
-  border-top: 3px double var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
 }
 
 .shortcut p {
-  margin: var(--space-2) 0 0;
-}
-
-.shortcut__keys {
-  padding: 2px var(--space-2);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  font: 12px var(--font-mono);
+  margin: 0;
+  clear: both;
 }

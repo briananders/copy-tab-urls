@@ -1,0 +1,140 @@
+/*
+ * Design tokens from the briananders.com design system.
+ *
+ * Ported from src/styles/system/_tokens.scss (with the SCSS palette in
+ * variables/_colors.scss and _fonts.scss resolved to literal values) in
+ * https://github.com/briananders/briananders.com. Keep names and values in
+ * step with that file; components in theme.css read only from these.
+ *
+ * Left out because the extension has no use for them: the 12-column grid,
+ * column-width, chart, and legacy --palette--* tokens.
+ *
+ * The system is dark-only, so there is no light theme.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Base unit — every spacing value derives from this. */
+  --unit: 4px;
+
+  /* Neutrals + surfaces */
+  --color-bg: #212121;
+  --color-surface-1: #2d2d2d;
+  --color-surface-2: #424242;
+  --color-surface-3: #616161;
+  --color-border: #757575;
+  --color-border-strong: #9e9e9e;
+  --color-divider: rgb(255 255 255 / 8%);
+
+  /* Text */
+  --color-text: #fff;
+  --color-text-muted: #bdbdbd;
+  --color-text-subtle: #757575;
+  --color-text-inverse: #212121;
+
+  /* Brand — orange */
+  --color-primary-50: #fff3e0;
+  --color-primary-100: #ffe0b2;
+  --color-primary-300: #ffa726;
+  --color-primary-500: #f57f17;
+  --color-primary-600: #e65100;
+  --color-primary-700: #bf360c;
+
+  /* Accents */
+  --color-accent-teal: #22d3ee;
+  --color-accent-lime: #69f0ae;
+  --color-accent-plum: #c084fc;
+
+  /* Semantic */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+
+  --color-primary-tint: rgb(249 115 22 / 12%);
+  --color-success-tint: rgb(52 211 153 / 14%);
+  --color-warning-tint: rgb(251 191 36 / 14%);
+  --color-danger-tint: rgb(248 113 113 / 14%);
+  --color-info-tint: rgb(96 165 250 / 14%);
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary-500);
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgb(0 0 0 / 50%);
+  --elev-2: 0 4px 12px rgb(0 0 0 / 45%), 0 1px 2px rgb(0 0 0 / 50%);
+  --elev-3: 0 12px 32px rgb(0 0 0 / 50%), 0 2px 6px rgb(0 0 0 / 60%);
+  --elev-glow-primary: 0 0 0 1px rgb(249 115 22 / 40%), 0 8px 24px rgb(249 115 22 / 18%);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Spacing — 4px scale */
+  --space-0: 0;
+  --space-1: calc(var(--unit) * 1);
+  --space-2: calc(var(--unit) * 2);
+  --space-3: calc(var(--unit) * 3);
+  --space-4: calc(var(--unit) * 4);
+  --space-5: calc(var(--unit) * 5);
+  --space-6: calc(var(--unit) * 6);
+  --space-8: calc(var(--unit) * 8);
+  --space-10: calc(var(--unit) * 10);
+  --space-12: calc(var(--unit) * 12);
+
+  /* Typography */
+  --font-sans: 'Roboto', sans-serif;
+  --font-serif: 'Source Serif Pro', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.55;
+  --lh-loose: 1.75;
+
+  /* The site maps semibold to Roboto Medium (500). */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 500;
+
+  /* Layout */
+  --card-padding: var(--space-4);
+  --max-6-columns: 560px;
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0.01ms;
+    --dur-2: 0.01ms;
+    --dur-3: 0.01ms;
+    --dur-4: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

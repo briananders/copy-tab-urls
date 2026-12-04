@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The popup and options page now use the [briananders.com](https://briananders.com) design system: its dark palette, orange accent, and Roboto, Source Serif Pro, and JetBrains Mono type. The fonts ship inside the extension, so it still makes no network requests. The light theme is gone, because the design system is dark-only.
+
 ## [1.0.0]
 
 ### Added

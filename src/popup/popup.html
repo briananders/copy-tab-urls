@@ -4,14 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Copy Tab URLs</title>
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
     <link rel="stylesheet" href="../styles/theme.css" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <main class="popup">
-      <header class="popup__header">
+      <header class="popup__header orange-rule">
         <h1 class="popup__title">Copy Tab URLs</h1>
-        <button id="open-options" class="link-button" type="button">Settings</button>
+        <button id="open-options" class="block-link" type="button">Settings</button>
       </header>
 
       <section class="status" aria-label="Result">
@@ -50,7 +52,7 @@
         ></textarea>
       </label>
 
-      <button id="copy-button" class="primary-button" type="button">Copy again</button>
+      <button id="copy-button" class="button primary" type="button">Copy again</button>
     </main>
     <script type="module" src="popup.js"></script>
   </body>

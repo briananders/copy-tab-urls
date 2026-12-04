@@ -84,7 +84,11 @@ Then [load `dist/chrome` in Chrome](#chrome-edge-brave-opera-vivaldi).
 │   │   └── dom.js            Small DOM helpers.
 │   ├── popup/                Toolbar popup: HTML, CSS, entry point, and view logic.
 │   ├── options/              Settings page: HTML, CSS, entry point, and view logic.
-│   ├── styles/theme.css      Shared design tokens (light and dark).
+│   ├── styles/               briananders.com design system, shared by both pages.
+│   │   ├── tokens.css        Color, type, spacing, radius, and motion tokens.
+│   │   ├── theme.css         Element defaults and components built on the tokens.
+│   │   └── fonts.css         @font-face rules for the bundled fonts.
+│   ├── fonts/                Roboto, Source Serif Pro, and JetBrains Mono (SIL OFL 1.1).
 │   └── icons/                PNG icons rendered from assets/icon.svg.
 ├── manifests/                base.json plus one override per browser.
 ├── scripts/                  Build, package, icon, and Safari tooling.

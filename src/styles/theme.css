@@ -1,117 +1,301 @@
 /*
- * Shared design tokens and base styles for the popup and options page.
- * Geometric, high-contrast, Art Deco-inspired: ink and cream with a brass
- * accent and double-rule dividers. Follows the system light/dark setting.
+ * Element defaults and components shared by the popup and options page.
+ *
+ * Each rule mirrors a mixin or class from the briananders.com design system
+ * (src/styles/system/ in that repo), named in the comment above it, and reads
+ * only from the tokens in tokens.css.
  */
-:root {
-  color-scheme: light dark;
 
-  --color-background: #f7f3ea;
-  --color-surface: #fffdf8;
-  --color-text: #17191e;
-  --color-muted: #5e5848;
-  --color-accent: #8a6a12;
-  --color-accent-contrast: #fffdf8;
-  --color-rule: rgb(138 106 18 / 40%);
-  --color-success: #2e6b3a;
-  --color-warning: #8a5a00;
-  --color-error: #a12a1e;
-  --color-focus: #8a6a12;
-
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --radius: 2px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #111317;
-    --color-surface: #1a1d23;
-    --color-text: #ede6d6;
-    --color-muted: #a89f8c;
-    --color-accent: #d4af37;
-    --color-accent-contrast: #111317;
-    --color-rule: rgb(212 175 55 / 35%);
-    --color-success: #8fd19e;
-    --color-warning: #e8c26a;
-    --color-error: #f08a7e;
-    --color-focus: #d4af37;
-  }
-}
-
+/* styles/_defaults.scss */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  transition-property: none;
+  transition-duration: var(--dur-2);
+  transition-timing-function: var(--ease-standard);
 }
 
+::selection {
+  background-color: var(--color-primary-500);
+  color: var(--color-text-inverse);
+}
+
+/* @mixin html, @mixin palette--base */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 100%;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * @mixin type--body, one step down for UI density. Set on body, not html:
+ * Chrome gives extension pages a body font of its own.
+ */
 body {
   margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font: 14px/1.45 var(--font-body);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
 }
 
+/* @mixin link-focus. The transparent outline stays visible in forced-colors mode. */
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
 
+/* @mixin type--headings */
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--lh-snug);
+}
+
+/* @mixin type--heading-6 */
+.heading-6 {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+}
+
+/* @mixin label */
 .field {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
 }
 
-.field__label,
-.group__legend {
-  color: var(--color-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.field__label {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
 }
 
+/* @mixin select, @mixin input */
 .field__control {
   width: 100%;
-  padding: var(--space-2);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-2);
   color: var(--color-text);
-  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  transition-property: border-color, background-color, box-shadow;
 }
 
-.primary-button {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius);
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-  font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.field__control:hover {
+  border-color: var(--color-border-strong);
+}
+
+.field__control:focus {
+  border-color: var(--color-primary-500);
+}
+
+select.field__control {
   cursor: pointer;
 }
 
-.primary-button:disabled {
+/* textarea defaults on the site: @mixin input with room to read */
+textarea.field__control {
+  min-height: 120px;
+  padding: var(--space-3);
+  line-height: var(--lh-normal);
+  resize: vertical;
+}
+
+textarea.field__control:focus {
+  background-color: var(--color-surface-1);
+}
+
+/* @mixin checkbox, plus the radio override from styles/_elements.scss */
+input[type='checkbox'],
+input[type='radio'] {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-2);
+  cursor: pointer;
+  appearance: none;
+  transition-property: background-color, border-color, box-shadow;
+}
+
+input[type='radio'] {
+  border-radius: 50%;
+}
+
+input[type='checkbox']:hover,
+input[type='radio']:hover {
+  border-color: var(--color-primary-500);
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  border-color: var(--color-primary-500);
+  background: var(--color-primary-500);
+}
+
+input[type='checkbox']:checked::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-bottom: 2px solid var(--color-text-inverse);
+  border-left: 2px solid var(--color-text-inverse);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+input[type='radio']:checked::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-inverse);
+}
+
+/* @mixin button-link + .button.primary */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition-property: background-color, border-color, translate, box-shadow;
+}
+
+.button:hover {
+  background-color: var(--color-surface-3);
+}
+
+.button:active {
+  translate: 0 1px;
+}
+
+.button.primary {
+  border-color: transparent;
+  background-color: var(--color-primary-500);
+  color: var(--color-text-inverse);
+  box-shadow: var(--elev-glow-primary);
+}
+
+.button.primary:hover {
+  background-color: var(--color-primary-600);
+}
+
+.button.primary:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  translate: none;
 }
 
-.link-button {
-  padding: 0;
+/* @mixin block-link, with its orange chevron */
+.block-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
   border: 0;
-  background: none;
-  color: var(--color-accent);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   cursor: pointer;
+  transition-property: background-color, color, box-shadow;
+}
+
+.block-link:hover {
+  background-color: var(--color-surface-2);
+}
+
+.block-link::after {
+  content: '>';
+  content: '>' / '';
+  display: inline-block;
+  padding-left: 0.2rem;
+  color: var(--color-primary-500);
+  transform: scaleY(1.5) translateY(0.03rem);
+  transition: transform var(--dur-2) var(--ease-emphasized);
+}
+
+.block-link:hover::after {
+  transform: scaleY(1.5) translateY(0.03rem) translateX(4px);
+}
+
+/* @mixin card */
+.card {
+  margin: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-1);
+  box-shadow: var(--elev-1);
+}
+
+/* @mixin orange-gradient, drawn as the 2px rule under the site's nav */
+.orange-rule {
+  position: relative;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.orange-rule::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(to left, var(--color-primary-300), var(--color-primary-600));
+  opacity: 0.85;
+}
+
+/* Inline code treatment */
+kbd {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
 }
