@@ -183,7 +183,7 @@ describe('formatAsMarkdownList', () => {
         '- [Batman: The Animated Series](https://en.wikipedia.org/wiki/Batman:_The_Animated_Series)',
         '- [Coheed and Cambria \\[Official Site\\]](https://www.coheedandcambria.com/)',
         '- [Raiders of the Lost Ark (1981)](https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark_%28film%29)',
-        '- ["The Mars Volta" <Live> & Rare](https://www.youtube.com/results?search_query=mars+volta&sp=EgIQAQ%3D%3D)',
+        '- ["The Mars Volta" \\<Live\\> & Rare](https://www.youtube.com/results?search_query=mars+volta&sp=EgIQAQ%3D%3D)',
       ].join('\n'),
     );
   });
@@ -281,5 +281,51 @@ describe('formatLinks', () => {
 
   it('throws for an unknown format', () => {
     expect(() => formatLinks(LINKS, 'yaml')).toThrow(RangeError);
+  });
+});
+
+describe('untrusted clipboard fields', () => {
+  it.each(['=1+1', '+1', '-2', '@sum', '  ＝2', '＋3', '－4', '＠x'])(
+    'keeps %j as spreadsheet text in either column',
+    (value) => {
+      const links = [{ title: value, url: value }];
+      expect(formatAsTsv(links)).toBe(`'${value}\t'${value}`);
+      expect(JSON.parse(formatAsJson(links))).toEqual(links);
+    },
+  );
+
+  it('flattens whitespace before guarding a spreadsheet cell', () => {
+    expect(formatAsTsv([{ title: '\t\n=2', url: 'https://example.org/?q=+2' }])).toBe(
+      "'  =2\thttps://example.org/?q=+2",
+    );
+  });
+
+  it.each([
+    'about:blank',
+    'file:///tmp/local',
+    'data:text/plain,hello',
+    'javascript:void(0)',
+    'bad url',
+  ])('preserves %s without constructing a clickable rich link', (url) => {
+    const links = [{ title: 'Local <note>', url }];
+    expect(formatLinks(links, 'richText')).toEqual({
+      text: `Local <note>\n${url}`,
+      html: `<ul>\n  <li>Local &lt;note&gt; — ${url}</li>\n</ul>`,
+    });
+    expect(formatAsMarkdownList(links)).toBe(`- \` Local <note> — ${url} \``);
+  });
+
+  it('keeps backticks and markup inside an inert Markdown code span', () => {
+    const links = [{ title: 'two `` marks', url: 'data:text/plain,<b>hello</b>' }];
+    expect(formatAsMarkdownList(links)).toBe(
+      '- ``` two `` marks — data:text/plain,<b>hello</b> ```',
+    );
+    expect(formatAsHtmlList(links)).toContain('data:text/plain,&lt;b&gt;hello&lt;/b&gt;');
+  });
+
+  it('escapes raw HTML in web page titles before creating Markdown', () => {
+    expect(formatAsMarkdownList([{ title: '<b>notes</b>', url: 'https://example.org' }])).toBe(
+      '- [\\<b\\>notes\\</b\\>](https://example.org)',
+    );
   });
 });
