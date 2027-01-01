@@ -38,7 +38,11 @@ Select 30 tabs, click the toolbar button (or press <kbd>Alt</kbd>+<kbd>Shift</kb
   | JSON                | `[{ "title": "Nine Inch Nails", "url": "https://www.nin.com/" }]`               | Scripts and developer tools       |
 
 - **Clean-up.** Removes duplicate URLs (on by default) and can skip non-web pages such as `chrome://`, `about:`, extension pages, and local files.
-- **Private.** Nothing leaves your browser. See [PRIVACY.md](PRIVACY.md).
+- **Privacy.** The extension writes to the system clipboard. It sends no tab data to a server. See [PRIVACY.md](PRIVACY.md).
+
+Review the preview before sharing links. Addresses can include private filenames, search terms and signed query strings. Enable Web pages only to omit local files and internal browser pages.
+
+Markdown and rich text create clickable links only for HTTP and HTTPS. Other addresses remain readable as literal text. Markdown escapes angle brackets in titles so a title such as `<draft>` survives rendering. Spreadsheet rows flatten tabs and line breaks and prefix formula-like cells with an apostrophe, including full-width prefixes. Spreadsheet importers differ, so use JSON for exact data exchange.
 
 ## Supported browsers
 
@@ -337,7 +341,7 @@ Every function carries a full JSDoc comment in the source, and `npm run typechec
 | `formatAsTsv(links)`          | `title<TAB>url` rows.                                                                              |
 | `formatAsJson(links)`         | Pretty-printed `[{ title, url }]`.                                                                 |
 | `escapeHtml(text)`            | Escapes `& < > " '`.                                                                               |
-| `escapeMarkdownText(text)`    | Escapes `\ [ ]` and joins lines.                                                                   |
+| `escapeMarkdownText(text)`    | Escapes `\ [ ] < >` and joins lines.                                                               |
 | `escapeMarkdownUrl(url)`      | Percent-encodes space, `( ) < >`.                                                                  |
 
 ### `src/lib/settings.js`

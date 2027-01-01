@@ -2,15 +2,15 @@
 
 _Last updated: December 3, 2026_
 
-Copy Tab URLs does not collect, transmit, sell, or share any data.
+Copy Tab URLs processes tabs locally. It does not transmit tab titles or addresses to a server.
 
 ## What the extension reads
 
-When you open its popup, the extension reads the title and address of the tabs you selected (or of every tab in the window, if you chose that option). It formats them and writes the result to your clipboard. This happens only when you open the popup or press its keyboard shortcut.
+When you open its popup, the extension reads the title and address of the tabs you selected (or of every tab in the window, if you chose that option). It formats them and writes the result to your clipboard. Opening the popup, including by keyboard shortcut, starts the copy. You can copy again from the popup.
 
 ## What the extension stores
 
-Your settings (the copy format, which tabs to copy, and the clean-up options) are saved with your browser's extension storage. If you are signed in to your browser with sync turned on, the browser may sync these settings to your other devices. Tab titles and addresses are never stored.
+Your settings (the copy format, which tabs to copy, and the clean-up options) are saved with your browser's extension storage. If you are signed in to your browser with sync turned on, the browser may sync these settings to your other devices. The extension does not save tab titles or addresses in settings. The system clipboard, clipboard history and any clipboard sync service you enable may retain the copied text. Changing a format in the popup can copy the links again.
 
 ## What the extension sends
 

@@ -1,3 +1,5 @@
+import { isWebUrl } from './link-filters.js';
+
 /**
  * Clipboard formats. Each format turns a list of links into text (and,
  * for rich text, HTML) that pastes cleanly into a particular kind of app.
@@ -59,14 +61,13 @@ function joinLines(text) {
 
 /**
  * Escape text for use inside the label of a Markdown link (`[label](url)`).
- * Only the characters that would end or nest the label are escaped, so the
- * result stays readable when pasted somewhere that does not render Markdown.
+ * Backslash-escape label delimiters and raw HTML tags supplied by the page.
  *
  * @param {string} text - Link label.
  * @returns {string} Escaped single-line label.
  */
 export function escapeMarkdownText(text) {
-  return joinLines(text).replace(/[\\[\]]/g, (character) => `\\${character}`);
+  return joinLines(text).replace(/[\\[\]<>]/g, (character) => `\\${character}`);
 }
 
 /** Characters that end or break a Markdown link destination, and their encodings. */
@@ -123,7 +124,10 @@ export function escapeHtml(text) {
  * @returns {string} Text without tabs or line breaks.
  */
 function toTsvCell(text) {
-  return joinLines(text).replace(/\t/g, ' ');
+  const cell = joinLines(text).replace(/\t/g, ' ');
+  // A title is controlled by the page. Keep formulas literal even after whitespace trimming.
+  if (/^\s*[=+@＝＋＠－-]/u.test(cell)) return "'" + cell;
+  return cell;
 }
 
 /**
@@ -151,6 +155,26 @@ export function formatAsTitleAndUrl(links) {
 }
 
 /**
+ * Keep non-web addresses visible without activating their scheme in a Markdown reader.
+ *
+ * @param {import('./tabs.js').TabLink} link - Browser title and address.
+ * @returns {string} One bulleted link or literal code span.
+ */
+function markdownItem(link) {
+  if (isWebUrl(link.url)) {
+    return `- [${escapeMarkdownText(link.title)}](${escapeMarkdownUrl(link.url)})`;
+  }
+  const literal = joinLines(`${link.title} — ${link.url}`);
+  // Use a delimiter longer than any run supplied by a page, including at the edges.
+  let length = 1;
+  for (const run of literal.matchAll(/`+/g)) {
+    length = Math.max(length, run[0].length + 1);
+  }
+  const delimiter = '`'.repeat(length);
+  return `- ${delimiter} ${literal} ${delimiter}`;
+}
+
+/**
  * A Markdown bulleted list of links, for GitHub, Notion, Obsidian, and other
  * Markdown editors.
  *
@@ -158,9 +182,7 @@ export function formatAsTitleAndUrl(links) {
  * @returns {string} Lines of the form `- [Title](url)`.
  */
 export function formatAsMarkdownList(links) {
-  return links
-    .map((link) => `- [${escapeMarkdownText(link.title)}](${escapeMarkdownUrl(link.url)})`)
-    .join('\n');
+  return links.map(markdownItem).join('\n');
 }
 
 /**
@@ -174,9 +196,12 @@ export function formatAsHtmlList(links) {
   if (links.length === 0) {
     return '';
   }
-  const items = links.map(
-    (link) => `  <li><a href="${escapeHtml(link.url)}">${escapeHtml(link.title)}</a></li>`,
-  );
+  const items = links.map((link) => {
+    const title = escapeHtml(link.title);
+    const url = escapeHtml(link.url);
+    if (!isWebUrl(link.url)) return `  <li>${title} — ${url}</li>`;
+    return `  <li><a href="${url}">${title}</a></li>`;
+  });
   return ['<ul>', ...items, '</ul>'].join('\n');
 }
 
